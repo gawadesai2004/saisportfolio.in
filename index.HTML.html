@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Gawade | Cinematic Design Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cinematic: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            gray: '#1f1f1f',
+                            accent: '#E50914', /* Netflix Red-ish / Bold Accent */
+                            gold: '#D4AF37'
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Cinematic Grain Overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            z-index: 50;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Adobe Icon Styles */
+        .adobe-icon {
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .adobe-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px currentColor;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-900 selection:text-white">
+
+    <div class="grain-overlay"></div>
+
+    <nav class="fixed w-full z-40 bg-cinematic-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter font-serif">SG<span class="text-cinematic-accent">.</span></a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase">
+                <a href="#work" class="hover:text-cinematic-accent transition-colors">Work</a>
+                <a href="#services" class="hover:text-cinematic-accent transition-colors">Services</a>
+                <a href="#about" class="hover:text-cinematic-accent transition-colors">About</a>
+                <a href="#contact" class="hover:text-cinematic-accent transition-colors">Contact</a>
+            </div>
+
+            <button class="md:hidden text-white focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-cinematic-black border-t border-white/10 p-4">
+            <a href="#work" class="block py-2 hover:text-cinematic-accent">Work</a>
+            <a href="#services" class="block py-2 hover:text-cinematic-accent">Services</a>
+            <a href="#about" class="block py-2 hover:text-cinematic-accent">About</a>
+            <a href="#contact" class="block py-2 hover:text-cinematic-accent">Contact</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gray-800/20 via-cinematic-black to-black z-0"></div>
+        
+        <div class="container mx-auto px-6 z-10 relative text-center">
+            <p class="text-sm md:text-base text-gray-400 uppercase tracking-[0.3em] mb-4 animate-fade-in-up" style="animation-delay: 0.1s;">Visual Designer & Artist</p>
+            <h1 class="text-5xl md:text-8xl font-black mb-6 tracking-tighter font-serif animate-fade-in-up leading-tight" style="animation-delay: 0.3s;">
+                SAI <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">GAWADE</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-400 max-w-2xl mx-auto mb-10 font-light animate-fade-in-up" style="animation-delay: 0.5s;">
+                Crafting cinematic brand experiences through logo design, packaging, and high-end visual editing.
+            </p>
+            
+            <div class="animate-fade-in-up" style="animation-delay: 0.7s;">
+                <a href="#work" class="inline-block border border-white/20 bg-white/5 hover:bg-white hover:text-black px-8 py-4 text-sm uppercase tracking-widest transition-all duration-300 backdrop-blur-sm">
+                    View Portfolio
+                </a>
+            </div>
+        </div>
+        <div class="absolute top-1/4 left-10 w-24 h-24 border border-white/10 rounded-full animate-float opacity-20 hidden md:block"></div>
+        <div class="absolute bottom-1/4 right-10 w-32 h-32 border border-cinematic-accent/20 rounded-full animate-float opacity-20 hidden md:block" style="animation-delay: 1s;"></div>
+    </section>
+
+    <section class="py-12 bg-cinematic-dark border-y border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-xs text-gray-500 uppercase tracking-widest mb-8">My Creative Arsenal</p>
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12">
+                <div class="group flex flex-col items-center gap-2">
+                    <div class="adobe-icon w-16 h-16 text-[#31A8FF] bg-[#001E36] border-2 border-[#31A8FF]"><span class="text-2xl">Ps</span></div>
+                    <span class="text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity">Photoshop</span>
+                </div>
+                <div class="group flex flex-col items-center gap-2">
+                    <div class="adobe-icon w-16 h-16 text-[#FF9A00] bg-[#330000] border-2 border-[#FF9A00]"><span class="text-2xl">Ai</span></div>
+                    <span class="text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity">Illustrator</span>
+                </div>
+                <div class="group flex flex-col items-center gap-2">
+                    <div class="adobe-icon w-16 h-16 text-[#FF3366] bg-[#2D0010] border-2 border-[#FF3366]"><span class="text-2xl">Id</span></div>
+                    <span class="text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity">InDesign</span>
+                </div>
+                <div class="group flex flex-col items-center gap-2">
+                    <div class="adobe-icon w-16 h-16 text-white bg-black border-2 border-purple-500"><i class="fab fa-figma text-2xl"></i></div>
+                    <span class="text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity">Figma</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-cinematic-black relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-serif font-bold mb-16 text-center">Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-cinematic-gray p-8 hover:bg-cinematic-dark transition-all duration-500 group border border-white/5 hover:border-white/20">
+                    <i class="fas fa-vector-square text-4xl mb-6 text-gray-400 group-hover:text-white transition-colors"></i>
+                    <h3 class="text-xl font-bold mb-2">Logo Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Minimalist, abstract, and typographic logos that define brand identity.</p>
+                </div>
+                <div class="bg-cinematic-gray p-8 hover:bg-cinematic-dark transition-all duration-500 group border border-white/5 hover:border-white/20">
+                    <i class="fas fa-film text-4xl mb-6 text-gray-400 group-hover:text-cinematic-accent transition-colors"></i>
+                    <h3 class="text-xl font-bold mb-2">Poster Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-impact movie, event, and promotional posters.</p>
+                </div>
+                <div class="bg-cinematic-gray p-8 hover:bg-cinematic-dark transition-all duration-500 group border border-white/5 hover:border-white/20">
+                    <i class="fas fa-box-open text-4xl mb-6 text-gray-400 group-hover:text-gold transition-colors"></i>
+                    <h3 class="text-xl font-bold mb-2">Packaging</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Product packaging that stands out on the shelf.</p>
+                </div>
+                <div class="bg-cinematic-gray p-8 hover:bg-cinematic-dark transition-all duration-500 group border border-white/5 hover:border-white/20">
+                    <i class="fas fa-laptop-code text-4xl mb-6 text-gray-400 group-hover:text-blue-400 transition-colors"></i>
+                    <h3 class="text-xl font-bold mb-2">Web Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">UI/UX design for websites and apps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="py-24 bg-[#050505]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="text-cinematic-accent font-bold tracking-widest text-sm uppercase">Portfolio</span>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold mt-2">Selected Works</h2>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <p class="text-gray-500 text-sm">A curation of my finest pixels.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden aspect-[2/3] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-75 group-hover:brightness-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-cinematic-accent text-xs font-bold uppercase tracking-widest">Poster Design</span>
+                        <h3 class="text-2xl font-serif font-bold text-white mt-1">Noir City</h3>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden aspect-square cursor-pointer lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1632515904633-82c81577960d?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-yellow-500 text-xs font-bold uppercase tracking-widest">Packaging</span>
+                        <h3 class="text-3xl font-serif font-bold text-white mt-1">Food Brands</h3>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b7993143d2d?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-75 group-hover:brightness-100">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-blue-400 text-xs font-bold uppercase tracking-widest">Branding</span>
+                        <h3 class="text-2xl font-serif font-bold text-white mt-1">Brand identity</h3>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden aspect-[4/3] cursor-pointer lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">UI/UX Design</span>
+                        <h3 class="text-3xl font-serif font-bold text-white mt-1">Fintech Dashboard</h3>
+                    </div>
+                </div>
+                 
+                 <div class="group relative overflow-hidden aspect-[3/4] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-75 group-hover:brightness-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-green-400 text-xs font-bold uppercase tracking-widest">Visual Art</span>
+                        <h3 class="text-2xl font-serif font-bold text-white mt-1">Liquid Dreams</h3>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-16">
+                 <a href="gallary.html" class="inline-block px-8 py-3 border border-white/20 text-white hover:bg-white hover:text-black transition-colors uppercase text-sm tracking-widest">
+                    View All Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-cinematic-gray"></div>
+        <div class="absolute -right-20 -top-20 w-96 h-96 bg-cinematic-accent/10 rounded-full blur-3xl"></div>
+        <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-4xl md:text-6xl font-serif font-bold mb-6">Let's Create Something Iconic</h2>
+            <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">Available for freelance projects. Open to discuss branding, packaging, and digital experiences.</p>
+            
+            <a href="mailto:pg661820@gmail.com" class="inline-flex items-center gap-3 bg-white text-black px-10 py-4 text-lg font-bold hover:bg-cinematic-accent hover:text-white transition-all duration-300 rounded-sm">
+                <span>Start a Project</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <div class="mt-16 flex justify-center space-x-8">
+                <a href="#" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fab fa-behance"></i></a>
+                <a href="#" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fab fa-dribbble"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-8 border-t border-white/10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-600 text-sm">© 2024 Sai Gawade. All Rights Reserved.</p>
+            <p class="text-gray-600 text-sm mt-2 md:mt-0">Designed with Passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in-up');
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            }, observerOptions);
+            const sections = document.querySelectorAll('section > div');
+            sections.forEach(section => {
+                section.style.opacity = 0;
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

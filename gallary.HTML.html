@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Gallery | Sai Gawade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cinematic: {
+                            black: '#0a0a0a',
+                            accent: '#E50914',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #ffffff; }
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            z-index: 50;
+        }
+        /* Filter Button Active State */
+        .filter-btn.active {
+            background-color: white;
+            color: black;
+            border-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grain-overlay"></div>
+
+    <nav class="fixed w-full z-40 bg-cinematic-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter font-serif">SG<span class="text-cinematic-accent">.</span></a>
+            <a href="index.html" class="text-sm uppercase tracking-widest hover:text-cinematic-accent transition-colors"><i class="fas fa-arrow-left mr-2"></i> Back to Home</a>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-12 text-center px-6">
+        <h1 class="text-4xl md:text-6xl font-serif font-bold mb-4">Design Gallery</h1>
+        <p class="text-gray-400 max-w-2xl mx-auto">A deep dive into my branding, packaging, and poster work.</p>
+        
+        <div class="flex flex-wrap justify-center gap-4 mt-10">
+            <button onclick="filterSelection('all')" class="filter-btn active border border-white/20 px-6 py-2 uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all">All</button>
+            <button onclick="filterSelection('logo')" class="filter-btn border border-white/20 px-6 py-2 uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all">Business Logos</button>
+            <button onclick="filterSelection('packaging')" class="filter-btn border border-white/20 px-6 py-2 uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all">Packaging</button>
+            <button onclick="filterSelection('poster')" class="filter-btn border border-white/20 px-6 py-2 uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all">Posters</button>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="gallery-item packaging group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="d:\Portfolio\photos\packaging-examples_optimized-1200x1022-1-1-2772534538.webp" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-cinematic-accent text-xs uppercase tracking-widest font-bold">Packaging</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Products</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item packaging group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="d:\Portfolio\photos\Gemini_Generated_Image_jhwn9sjhwn9sjhwn.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-cinematic-accent text-xs uppercase tracking-widest font-bold">Packaging</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Branding Design</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item logo group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="D:\Portfolio\photos\480691643_573866405620256_1647017370202788387_n.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-blue-400 text-xs uppercase tracking-widest font-bold">Business Logo</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Premium Cashews</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item poster group relative aspect-[2/3] overflow-hidden cursor-pointer row-span-2">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-red-500 text-xs uppercase tracking-widest font-bold">Poster Design</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Noir Film Poster</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item packaging group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="D:\Portfolio\photos\v1_txt2img_d0af1159-64ca-480a-8198-66599ae480e0.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-cinematic-accent text-xs uppercase tracking-widest font-bold">Packaging</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Mockup</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item logo group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1496200186974-4293800e2c20?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-blue-400 text-xs uppercase tracking-widest font-bold">Business Logo</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Minimalist Brand</h3>
+                    </div>
+                </div>
+            </div>
+
+             <div class="gallery-item poster group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1572375992501-4b0892d50c69?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <span class="text-red-500 text-xs uppercase tracking-widest font-bold">Event Poster</span>
+                        <h3 class="text-xl font-serif text-white mt-2">Music Festival</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-black py-8 border-t border-white/10 text-center">
+        <p class="text-gray-600 text-sm">© 2024 Sai Gawade. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("gallery-item");
+            if (c == "all") c = "";
+            for (i = 0; i < x.length; i++) {
+                w3RemoveClass(x[i], "hidden");
+                if (x[i].className.indexOf(c) == -1) w3AddClass(x[i], "hidden");
+            }
+            
+            // Update Active Button
+            var btns = document.getElementsByClassName("filter-btn");
+            for (i = 0; i < btns.length; i++) {
+                w3RemoveClass(btns[i], "active");
+            }
+            event.target.classList.add("active");
+        }
+
+        function w3AddClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                if (arr1.indexOf(arr2[i]) == -1) {element.className += " " + arr2[i];}
+            }
+        }
+
+        function w3RemoveClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                while (arr1.indexOf(arr2[i]) > -1) {
+                    arr1.splice(arr1.indexOf(arr2[i]), 1);     
+                }
+            }
+            element.className = arr1.join(" ");
+        }
+    </script>
+</body>
+</html>
